@@ -1,107 +1,91 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
-version: "v0.4"
-
+version: v0.4
 project:
-  name: "Voronovskaja's Theorem (1932) for Classical Bernstein Operators in Lean 4"
-  description: >-
-    A complete, sorry-free Lean 4 / Mathlib formalization proving the classical Voronovskaja
-    asymptotic formula lim_{n -> infinity} n * (B_{n,1} f(x) - f(x)) = (1/2) * x * (1 - x) * f''(x)
-    for every C^2 function f on [0, 1] and every x in [0, 1], via exact falling-factorial moments
-    and Taylor's theorem. Matches VoronovskajaTypeFormula.voronovskaja_theorem.bernstein_operators
-    from google-deepmind/formal-conjectures verbatim.
+  name: Voronovskaja's Theorem (1932) for Classical Bernstein Operators in Lean 4
+  description: A complete, sorry-free Lean 4 / Mathlib formalization proving the classical Voronovskaja
+    asymptotic formula lim_{n -> infinity} n * (B_{n,1} f(x) - f(x)) = (1/2) * x * (1 - x) * f''(x) for
+    every C^2 function f on [0, 1] and every x in [0, 1], via exact falling-factorial moments and Taylor's
+    theorem. Matches VoronovskajaTypeFormula.voronovskaja_theorem.bernstein_operators from google-deepmind/formal-conjectures
+    verbatim.
   authors:
-    - name: "Eonwoo Yoo"
-      github: "yooeonwoo"
-  license: "Apache-2.0"
+  - Eonwoo Yoo (yooeonwoo)
+  license: Apache-2.0
   responsible_maintainers:
-    - name: "Eonwoo Yoo"
-      github: "yooeonwoo"
-
+  - Eonwoo Yoo (yooeonwoo)
 classification:
-  arxiv: ["math.CA", "math.FA"]
-  msc2020: ["41A36", "41A25", "26A24"]
-
+  arxiv:
+  - math.CA
+  - math.FA
+  msc2020:
+  - 41A36
+  - 41A25
+  - 26A24
 sources:
-  - title: "Détermination de la forme asymptotique d'approximation des fonctions par les polynômes de M. Bernstein"
-    authors:
-      - "E. V. Voronovskaja"
-    id: "https://www.math.bas.bg/mathmod/Proceedings_CTF/CTF-2010/files_CTF-2010/Open_problems.pdf"
-    type: "paper"
-    location: "https://www.math.bas.bg/mathmod/Proceedings_CTF/CTF-2010/files_CTF-2010/Open_problems.pdf"
-    relationship: "formalizes"
-    note: >-
-      Original theorem of E. V. Voronovskaja, Dokl. Akad. Nauk SSSR (A) (1932), pp. 79-85 (also
-      recalled in U. Abel, Constructive Theory of Functions, Sozopol 2010, as the alpha = 1 case
-      of Bezier-type Bernstein operators). This Lean 4 formalization proves the asymptotic formula
-      directly via exact falling-factorial central moments up to order 4 and Taylor's remainder
-      theorem on [0, 1].
-    license: "unknown"
-    author_endorsement: "not-contacted"
-
+- title: Détermination de la forme asymptotique d'approximation des fonctions par les polynômes de M.
+    Bernstein
+  authors:
+  - E. V. Voronovskaja
+  id: https://www.math.bas.bg/mathmod/Proceedings_CTF/CTF-2010/files_CTF-2010/Open_problems.pdf
+  type: paper
+  location: https://www.math.bas.bg/mathmod/Proceedings_CTF/CTF-2010/files_CTF-2010/Open_problems.pdf
+  relationship: formalizes
+  note: Original theorem of E. V. Voronovskaja, Dokl. Akad. Nauk SSSR (A) (1932), pp. 79-85 (also recalled
+    in U. Abel, Constructive Theory of Functions, Sozopol 2010, as the alpha = 1 case of Bezier-type Bernstein
+    operators). This Lean 4 formalization proves the asymptotic formula directly via exact falling-factorial
+    central moments up to order 4 and Taylor's remainder theorem on [0, 1].
+  license: unknown
+  author_endorsement: not-contacted
 related_formalizations:
-  - id: "https://github.com/google-deepmind/formal-conjectures/blob/f606af160664c5a10952e9a957b100a1cd45bbeb/FormalConjectures/Paper/VoronovskajaTypeFormula.lean"
-    relationship: "builds-on"
-    note: >-
-      The theorem declaration VoronovskajaTypeFormula.voronovskaja_theorem.bernstein_operators
-      and definitions bernsteinTail and bezierBernstein match google-deepmind/formal-conjectures
-      commit f606af160664c5a10952e9a957b100a1cd45bbeb verbatim.
-
+- id: https://github.com/google-deepmind/formal-conjectures/blob/f606af160664c5a10952e9a957b100a1cd45bbeb/FormalConjectures/Paper/VoronovskajaTypeFormula.lean
+  relationship: builds-on
+  note: The theorem declaration VoronovskajaTypeFormula.voronovskaja_theorem.bernstein_operators and definitions
+    bernsteinTail and bezierBernstein match google-deepmind/formal-conjectures commit f606af160664c5a10952e9a957b100a1cd45bbeb
+    verbatim.
 status:
-  scope: >-
-    Proves VoronovskajaTypeFormula.voronovskaja_theorem.bernstein_operators unconditionally for
-    all x in [0, 1] and all f in C^2([0, 1]) without sorry, native_decide, or custom axioms.
+  scope: Proves VoronovskajaTypeFormula.voronovskaja_theorem.bernstein_operators unconditionally for all
+    x in [0, 1] and all f in C^2([0, 1]) without sorry, native_decide, or custom axioms.
   sorry_count: 0
   sorry_in_definitions: 0
-  axioms: []
-
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
 automation:
   methods:
-    - method: "agent"
-      models: ["gemini-4-neon"]
-      framework: "AI-assisted Lean 4 formalization"
-      tool_setup: >-
-        Single-phase Lean 4 formalization under human direction: Gemini 4 Neon formalized the
-        433-line proof from scratch; coordination, originality audit, Lean 4.35.0-rc2 packaging,
-        and independent verification by Eonwoo Yoo with Gemini 4 Neon.
-      cost:
-        wall_time: "completed on 2026-11-29"
-        spend_usd: "subscription-based"
-        hardware: "Apple Silicon Mac and GitHub Actions"
-      prompting_notes: >-
-        Human maintainer supplied the upstream Formal Conjectures statement, enforced strict
-        originality and standard-axiom constraints, and ran independent kernel and comparator
-        verification.
-  spend_usd: "subscription-based"
-  notes: >-
-    Developed with AI assistance under human direction and verified mechanically by Lean 4,
-    leanchecker, and Palomar Comparator (Lean, NanoDa, and con-ron).
-
+  - method: agent
+    models:
+    - gemini-4-neon
+    framework: AI-assisted Lean 4 formalization
+    tool_setup: 'Single-phase Lean 4 formalization under human direction: Gemini 4 Neon formalized the
+      433-line proof from scratch; coordination, originality audit, Lean 4.35.0-rc2 packaging, and independent
+      verification by Eonwoo Yoo with Gemini 4 Neon.'
+    cost:
+      wall_time: completed on 2026-11-29
+      spend_usd: subscription-based
+      hardware: Apple Silicon Mac and GitHub Actions
+    prompting_notes: Human maintainer supplied the upstream Formal Conjectures statement, enforced strict
+      originality and standard-axiom constraints, and ran independent kernel and comparator verification.
+  spend_usd: subscription-based
+  notes: Developed with AI assistance under human direction and verified mechanically by Lean 4, leanchecker,
+    and Palomar Comparator (Lean, NanoDa, and con-ron).
 fidelity:
-  divergences: >-
-    The theorem declaration and all supporting definitions match
-    google-deepmind/formal-conjectures commit f606af160664c5a10952e9a957b100a1cd45bbeb verbatim
-    in namespace and type. No hypotheses were added, strengthened, or weakened.
-
+  divergences: The theorem declaration and all supporting definitions match google-deepmind/formal-conjectures
+    commit f606af160664c5a10952e9a957b100a1cd45bbeb verbatim in namespace and type. No hypotheses were
+    added, strengthened, or weakened.
 review:
-  status: "self-assessed"
+  status: self-assessed
   reviewers:
-    - "Eonwoo Yoo (statement fidelity audit, packaging, and mechanical verification)"
-  notes: >-
-    Self-assessed by the submitting maintainer and verified mechanically with Lean 4 kernel
-    checks, leanchecker, standard-axiom audit, and Palomar Comparator (Lean, NanoDa, and
-    con-ron). No independent human domain-expert mathematical referee has reviewed the proof.
-
+  - Eonwoo Yoo (statement fidelity audit, originality audit, packaging, and mechanical verification)
+  notes: Self-assessed by the submitting maintainer and verified mechanically with Lean 4 kernel checks,
+    leanchecker, standard-axiom audit, and Palomar Comparator (Lean, NanoDa, and con-ron). No independent
+    human domain-expert mathematical referee has reviewed the proof.
 alignment:
-  namespace: "VoronovskajaTypeFormula"
+  namespace: VoronovskajaTypeFormula
   statements:
-    - source: "Voronovskaja (1932) / FormalConjectures Paper/VoronovskajaTypeFormula.lean"
-      lean: "VoronovskajaTypeFormula.voronovskaja_theorem.bernstein_operators"
-      module: "Solution"
-      status: "proved"
-      note: >-
-        Exact type signature and declaration name; proved using only
-        [propext, Classical.choice, Quot.sound].
-
-acknowledgements: >-
-  Built on Lean 4, Mathlib, the PalomarTemplate starter repository, and statement definitions
+  - source: Voronovskaja (1932) / FormalConjectures Paper/VoronovskajaTypeFormula.lean
+    lean: VoronovskajaTypeFormula.voronovskaja_theorem.bernstein_operators
+    module: Solution
+    status: proved
+    note: Exact type signature and declaration name; proved using only [propext, Classical.choice, Quot.sound].
+acknowledgements: Built on Lean 4, Mathlib, the PalomarTemplate starter repository, and statement definitions
   from Google DeepMind's Formal Conjectures repository (Apache-2.0).
